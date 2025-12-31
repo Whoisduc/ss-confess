@@ -1,0 +1,612 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Confess Story • IS Class C 2023</title>
+  <meta name="description" content="Auto generate confess card format IG Story 9:16." />
+
+  <style>
+    :root{
+      --bg:#0b0f1a;
+      --panel:#10182a;
+      --text:#e8eefc;
+      --muted:#a9b5d1;
+      --line:rgba(255,255,255,.10);
+      --accent:#7c3aed;
+      --accent2:#22c55e;
+      --radius:18px;
+      --shadow: 0 18px 60px rgba(0,0,0,.45);
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      min-height:100vh;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      background:
+        radial-gradient(1200px 700px at 20% -10%, rgba(124,58,237,.35), transparent 60%),
+        radial-gradient(900px 600px at 90% 10%, rgba(34,197,94,.20), transparent 55%),
+        var(--bg);
+      color:var(--text);
+      padding:24px;
+      display:grid;
+      place-items:center;
+    }
+
+    /* ===== Layout ===== */
+    .wrap{
+      width:min(1180px, 96%);
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap:18px;
+      align-items:start;
+    }
+    @media (max-width: 980px){
+      body{padding:18px;}
+      .wrap{grid-template-columns:1fr;}
+    }
+
+    /* ===== Panels ===== */
+    .panel{
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      background:rgba(255,255,255,.03);
+      box-shadow: var(--shadow);
+    }
+
+    .panelHeader{
+      padding:16px 16px 12px;
+      border-bottom:1px solid rgba(255,255,255,.08);
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      min-width:0;
+    }
+    .dot{
+      width:12px; height:12px; border-radius:999px;
+      background:linear-gradient(135deg,var(--accent),var(--accent2));
+      flex:0 0 auto;
+    }
+    .brandTitle{
+      font-weight:1000;
+      letter-spacing:.2px;
+      font-size:15px;
+      line-height:1.2;
+    }
+    .brandSub{
+      color:var(--muted);
+      font-size:12px;
+      margin-top:2px;
+      line-height:1.2;
+    }
+
+    .actions{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+
+    .btn{
+      appearance:none;
+      border:1px solid rgba(124,58,237,.55);
+      background:linear-gradient(135deg, rgba(124,58,237,.95), rgba(34,197,94,.65));
+      color:#08101f;
+      font-weight:950;
+      padding:11px 14px;
+      border-radius:14px;
+      cursor:pointer;
+      box-shadow: 0 12px 40px rgba(124,58,237,.20);
+      font-size:14px;
+      white-space:nowrap;
+    }
+    .btn.ghost{
+      background:transparent;
+      color:var(--text);
+      border:1px solid var(--line);
+      box-shadow:none;
+    }
+    .btn.ghost:hover{background:rgba(255,255,255,.06)}
+
+    .hint{
+      padding:12px 16px 0;
+      font-size:12px;
+      color:var(--muted);
+      line-height:1.4;
+    }
+
+    /* ===== Preview Panel ===== */
+    .previewBody{
+      padding:16px;
+      display:grid;
+      place-items:center;
+    }
+
+    /* Story Card (Preview) */
+    .story{
+      width: min(430px, 100%);
+      aspect-ratio: 9 / 16;
+      border-radius: 28px;
+      border:1px solid rgba(255,255,255,.12);
+      overflow:hidden;
+      position:relative;
+      background:
+        radial-gradient(800px 500px at 20% 0%, rgba(124,58,237,.30), transparent 62%),
+        radial-gradient(700px 500px at 100% 20%, rgba(34,197,94,.18), transparent 56%),
+        rgba(255,255,255,.03);
+      box-shadow: 0 22px 70px rgba(0,0,0,.55);
+    }
+
+    .glow{
+      position:absolute;
+      inset:-220px auto auto -240px;
+      width:680px; height:680px;
+      background: radial-gradient(circle at 30% 30%, rgba(124,58,237,.35), transparent 60%);
+      filter: blur(12px);
+      pointer-events:none;
+    }
+    .glow2{
+      position:absolute;
+      inset:auto -260px -220px auto;
+      width:680px; height:680px;
+      background: radial-gradient(circle at 30% 30%, rgba(34,197,94,.20), transparent 60%);
+      filter: blur(12px);
+      pointer-events:none;
+    }
+
+    .content{
+      position:relative;
+      z-index:2;
+      height:100%;
+      display:flex;
+      flex-direction:column;
+      padding:22px 18px;
+      gap:14px;
+    }
+
+    .headerRow{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:8px 11px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.22);
+      backdrop-filter: blur(8px);
+      font-size:12px;
+      color:var(--muted);
+    }
+    .pill strong{color:var(--text); font-weight:950}
+
+    .title{
+      font-size:22px;
+      font-weight:1000;
+      margin:0;
+      letter-spacing:.2px;
+      line-height:1.2;
+    }
+
+    .fromto{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+      font-size:12px;
+      color:var(--muted);
+      margin-top:8px;
+    }
+    .fromto span{
+      padding:6px 9px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.03);
+    }
+
+    .messageBox{
+      flex:1;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      border-radius: 20px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(0,0,0,.18);
+      backdrop-filter: blur(10px);
+      padding:18px 16px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.25);
+    }
+    .msg{
+      font-size:18px;
+      line-height:1.6;
+      color:var(--text);
+      white-space:pre-wrap;
+      word-break:break-word;
+      margin:0;
+    }
+
+    .footerRow{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+    .watermark{
+      font-size:11px;
+      color:rgba(255,255,255,.55);
+    }
+    .stamp{
+      padding:8px 10px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.25);
+      backdrop-filter: blur(8px);
+      font-weight:950;
+      letter-spacing:.2px;
+      font-size:11px;
+    }
+
+    /* ===== Builder Panel ===== */
+    .builderBody{
+      padding:16px;
+      display:grid;
+      gap:12px;
+    }
+
+    .builderTitle{
+      font-weight:1000;
+      margin:0;
+      font-size:15px;
+    }
+    .builderDesc{
+      font-size:12px;
+      color:var(--muted);
+      margin:0;
+      line-height:1.5;
+    }
+
+    .formGrid{
+      display:grid;
+      gap:10px;
+      margin-top:6px;
+    }
+
+    label{
+      font-size:12px;
+      color:var(--muted);
+      margin-bottom:6px;
+      display:block;
+    }
+
+    input, select, textarea{
+      width:100%;
+      padding:12px 12px;
+      border-radius:14px;
+      border:1px solid var(--line);
+      background:rgba(0,0,0,.22);
+      color:var(--text);
+      outline:none;
+      font-size:14px;
+    }
+    textarea{resize:vertical; min-height:120px;}
+
+    /* FIX dropdown text visibility */
+    option{color:#000;}
+
+    .twoCol{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:10px;
+    }
+    @media (max-width: 980px){
+      .twoCol{grid-template-columns:1fr;}
+    }
+
+    .builderActions{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-top:6px;
+    }
+
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+
+    <!-- LEFT: PREVIEW -->
+    <div class="panel">
+      <div class="panelHeader">
+        <div class="brand">
+          <span class="dot"></span>
+          <div style="min-width:0">
+            <div class="brandTitle">Confess Story Generator</div>
+            <div class="brandSub">Format IG Story • 1080×1920</div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="btn" id="btnDownload">Download</button>
+          <button class="btn ghost" id="btnCopy">Copy Link</button>
+          <button class="btn ghost" id="btnShare">Share</button>
+        </div>
+      </div>
+
+      <div class="hint" id="hint">
+        Edit teks di panel kanan → klik Download untuk gambar 1080×1920 siap upload IG Story.
+      </div>
+
+      <div class="previewBody">
+        <div class="story" id="story">
+          <div class="glow"></div>
+          <div class="glow2"></div>
+
+          <div class="content">
+            <div class="headerRow">
+              <div class="pill">Kategori: <strong id="vCategory">Confess 🤫</strong></div>
+              <div class="pill">Mode: <strong id="vMode">Anonim</strong></div>
+            </div>
+
+            <div>
+              <h1 class="title" id="vTitle">Confess Corner 🤫</h1>
+              <div class="fromto">
+                <span>👤 Dari: <b id="vFrom">Anonim</b></span>
+                <span>🎯 Untuk: <b id="vTo">—</b></span>
+              </div>
+            </div>
+
+            <div class="messageBox">
+              <p class="msg" id="vMsg">Tulis sesuatu…</p>
+            </div>
+
+            <div class="footerRow">
+              <div class="watermark">IS Class C 2023 • uinril-sisfo-c23</div>
+              <div class="stamp" id="vStamp">Keep it respectful 🧠</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: BUILDER -->
+    <div class="panel">
+      <div class="panelHeader">
+        <div>
+          <div class="brandTitle">Editor</div>
+          <div class="brandSub">Atur isi confess untuk generate card</div>
+        </div>
+      </div>
+
+      <div class="builderBody">
+        <p class="builderDesc">
+          Masukkan detail confess → klik <b>Update Card</b> → Download.
+          Link juga bisa dishare supaya orang lain lihat card versi ini.
+        </p>
+
+        <div class="formGrid">
+          <div class="twoCol">
+            <div>
+              <label for="iName">Nama (opsional)</label>
+              <input id="iName" placeholder="Misal: Sultan" />
+            </div>
+            <div>
+              <label for="iTo">Untuk siapa (opsional)</label>
+              <input id="iTo" placeholder="Misal: Kamu" />
+            </div>
+          </div>
+
+          <div class="twoCol">
+            <div>
+              <label for="iMode">Mode</label>
+              <select id="iMode">
+                <option value="Anonim">Anonim</option>
+                <option value="Tampil Nama">Tampil Nama</option>
+              </select>
+            </div>
+            <div>
+              <label for="iCategory">Kategori</label>
+              <select id="iCategory">
+                <option value="Confess 🤫">Confess 🤫</option>
+                <option value="Curhat 😭">Curhat 😭</option>
+                <option value="Spill 🔥">Spill 🔥</option>
+                <option value="Saran 🧠">Saran 🧠</option>
+                <option value="Random 🌀">Random 🌀</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="iMsg">Pesan</label>
+            <textarea id="iMsg" placeholder="Isi confess..."></textarea>
+          </div>
+
+          <div class="builderActions">
+            <button class="btn" id="btnUpdate">Update Card</button>
+            <button class="btn ghost" id="btnReset">Reset</button>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <!-- html2canvas for PNG export -->
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script>
+    const $ = (s) => document.querySelector(s);
+
+    function getParam(key, fallback=""){
+      const url = new URL(location.href);
+      return url.searchParams.get(key) || fallback;
+    }
+
+    function setParam(key, val){
+      const url = new URL(location.href);
+      if(val) url.searchParams.set(key, val);
+      else url.searchParams.delete(key);
+      history.replaceState({}, "", url.toString());
+    }
+
+    function safeText(v){
+      return (v || "").toString().trim();
+    }
+
+    function renderCard(data){
+      const name = safeText(data.name);
+      const to = safeText(data.to) || "—";
+      const mode = safeText(data.mode) || "Anonim";
+      const category = safeText(data.category) || "Confess 🤫";
+      const msg = safeText(data.msg) || "Tulis sesuatu…";
+
+      $("#vCategory").textContent = category;
+      $("#vMode").textContent = mode;
+
+      $("#vTitle").textContent =
+        category.includes("Curhat") ? "Curhat Zone 😭" :
+        category.includes("Spill") ? "Spill Area 🔥" :
+        category.includes("Saran") ? "Saran Corner 🧠" :
+        category.includes("Random") ? "Random Drop 🌀" :
+        "Confess Corner 🤫";
+
+      $("#vFrom").textContent = (mode === "Tampil Nama" && name) ? name : "Anonim";
+      $("#vTo").textContent = to;
+      $("#vMsg").textContent = msg;
+
+      $("#vStamp").textContent =
+        category.includes("Spill") ? "No drama please 🙏" :
+        category.includes("Curhat") ? "Sending support 💬" :
+        "Keep it respectful 🧠";
+
+      // update builder
+      $("#iName").value = name;
+      $("#iTo").value = (to === "—") ? "" : to;
+      $("#iMode").value = mode;
+      $("#iCategory").value = category;
+      $("#iMsg").value = msg;
+
+      // update query params
+      setParam("name", name);
+      setParam("to", (to === "—") ? "" : to);
+      setParam("mode", mode);
+      setParam("category", category);
+      setParam("msg", msg);
+
+      $("#hint").textContent = "Card updated. Klik Download untuk export 1080×1920.";
+    }
+
+    function initFromQuery(){
+      renderCard({
+        name: getParam("name"),
+        to: getParam("to"),
+        mode: getParam("mode","Anonim"),
+        category: getParam("category","Confess 🤫"),
+        msg: getParam("msg","Tulis sesuatu…")
+      });
+    }
+
+    async function downloadPNG(){
+      const el = $("#story");
+      const targetW = 1080;
+      const targetH = 1920;
+
+      const rect = el.getBoundingClientRect();
+      const scale = targetW / rect.width;
+
+      const canvas = await html2canvas(el, {
+        backgroundColor: null,
+        scale: scale,
+        width: rect.width,
+        height: rect.height,
+        useCORS: true
+      });
+
+      const finalCanvas = document.createElement("canvas");
+      finalCanvas.width = targetW;
+      finalCanvas.height = targetH;
+
+      const ctx = finalCanvas.getContext("2d");
+      ctx.drawImage(canvas, 0, 0, targetW, targetH);
+
+      const a = document.createElement("a");
+      a.download = "confess-story-1080x1920.png";
+      a.href = finalCanvas.toDataURL("image/png");
+      a.click();
+    }
+
+    async function copyLink(){
+      try{
+        await navigator.clipboard.writeText(location.href);
+        $("#hint").textContent = "Link berhasil dicopy ✅";
+      }catch(e){
+        $("#hint").textContent = "Clipboard diblok. Copy manual dari address bar.";
+      }
+    }
+
+    async function shareLink(){
+      const shareData = {
+        title: "Confess Story • IS Class C 2023",
+        text: "Nih confess story 🔥",
+        url: location.href
+      };
+      if(navigator.share){
+        try{ await navigator.share(shareData); }catch(e){}
+      }else{
+        copyLink();
+      }
+    }
+
+    function updateFromInputs(){
+      renderCard({
+        name: $("#iName").value,
+        to: $("#iTo").value,
+        mode: $("#iMode").value,
+        category: $("#iCategory").value,
+        msg: $("#iMsg").value
+      });
+    }
+
+    function resetForm(){
+      renderCard({
+        name: "",
+        to: "",
+        mode: "Anonim",
+        category: "Confess 🤫",
+        msg: "Tulis sesuatu…"
+      });
+    }
+
+    ["iName","iTo","iMode","iCategory","iMsg"].forEach((id)=>{
+    const el = document.getElementById(id);
+    el.addEventListener("input", updateFromInputs);
+    el.addEventListener("change", updateFromInputs);
+    });
+
+    $("#btnDownload").addEventListener("click", downloadPNG);
+    $("#btnCopy").addEventListener("click", copyLink);
+    $("#btnShare").addEventListener("click", shareLink);
+    $("#btnUpdate").addEventListener("click", updateFromInputs);
+    $("#btnReset").addEventListener("click", resetForm);
+
+    initFromQuery();
+  </script>
+</body>
+</html>
